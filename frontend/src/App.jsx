@@ -6,6 +6,8 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import CreateEvent from './pages/CreateEvent';
 import Events from './pages/Events';
+import PublicEvent from './pages/PublicEvent';
+import Participants from './pages/Participants';
 
 function ProtectedRoute({ children }) {
   const { organization } = useAuth();
@@ -44,6 +46,15 @@ function App() {
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/event/:slug" element={<PublicEvent />} />
+          <Route
+            path="/participants"
+            element={
+              <ProtectedRoute>
+                <Participants />
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/dashboard"
             element={

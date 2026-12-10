@@ -137,8 +137,10 @@ export const registerParticipant = async (req, res) => {
 // Organizer participant list
 export const getEventParticipants = async (req, res) => {
   try {
+    const { eventId } = req.params;
+
     const event = await Event.findOne({
-      _id: req.params.eventId,
+      _id: eventId,
       organization: req.organization._id,
     });
 
@@ -152,19 +154,30 @@ export const getEventParticipants = async (req, res) => {
     const participants = await Participant.find({
       event: event._id,
       organization: req.organization._id,
-    })
-      .populate('ticketCategory')
-      .sort({ createdAt: -1 });
+    }).sort({ createdAt: -1 }).lean();
 
-    return res.json({
+    const formattedParticipants = participants.map((participant) => {
+      const ticket = event.ticketCategories.id(
+        participant.ticketCategory?.toString()
+      );
+
+      return {
+        ...participant,
+        ticketCategoryName: ticket?.name || 'Unknown',
+      };
+    });
+
+    return res.status(200).json({
       success: true,
-      count: participants.length,
-      participants,
+      count: formattedParticipants.length,
+      participants: formattedParticipants,
     });
   } catch (error) {
-    return res.status(400).json({
+    console.error('Get participants error:', error);
+
+    return res.status(500).json({
       success: false,
-      message: 'Unable to fetch participants.',
+      message: 'Failed to fetch participants.',
     });
   }
 };

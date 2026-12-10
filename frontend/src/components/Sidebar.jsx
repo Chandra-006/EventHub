@@ -27,7 +27,7 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="flex min-h-screen w-64 flex-col bg-slate-950 p-5 text-white">
+    <aside className="fixed left-0 top-0 z-40 flex h-screen w-64 shrink-0 flex-col bg-slate-950 p-5 text-white">
       <h1 className="mb-10 text-2xl font-bold">
         Event<span className="text-indigo-400">Hub</span>
       </h1>
