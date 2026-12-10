@@ -1,7 +1,9 @@
 
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, CalendarDays, Trash2, ExternalLink } from 'lucide-react';
+import {
+  Plus, CalendarDays, Trash2, ExternalLink, Pencil
+} from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import api from '../services/api';
 
@@ -14,7 +16,7 @@ export default function Events() {
   const fetchEvents = async () => {
     try {
       const { data } = await api.get('/events');
-      setEvents(data.events);
+      setEvents(data.events || []);
     } catch {
       setError('Unable to load events.');
     } finally {
@@ -49,10 +51,10 @@ export default function Events() {
   };
 
   return (
-    <div className="flex min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-slate-100">
       <Sidebar />
 
-      <main className="min-w-0 flex-1 p-8">
+      <main className="ml-64 min-h-screen p-6 md:p-8">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-slate-900">My Events</h1>
@@ -118,6 +120,13 @@ export default function Events() {
 
                 <div className="flex flex-wrap gap-2">
                   <button
+                    onClick={() => navigate(`/events/edit/${event._id}`)}
+                    className="flex items-center gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm font-semibold text-amber-700"
+                  >
+                    <Pencil size={16} /> Edit
+                  </button>
+
+                  <button
                     onClick={() =>
                       updateStatus(
                         event._id,
@@ -131,9 +140,7 @@ export default function Events() {
 
                   {event.status === 'published' && (
                     <button
-                      onClick={() =>
-                        navigate(`/event/${event.slug}`)
-                      }
+                      onClick={() => navigate(`/event/${event.slug}`)}
                       className="rounded-lg bg-green-50 p-2 text-green-700"
                       title="Preview public page"
                     >

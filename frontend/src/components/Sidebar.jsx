@@ -7,13 +7,16 @@ import {
   Settings,
   LogOut,
   PlusCircle,
+  QrCode,
 } from 'lucide-react';
+
 import { useAuth } from '../context/AuthContext';
 
 const links = [
   { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
   { name: 'My Events', path: '/events', icon: CalendarDays },
   { name: 'Participants', path: '/participants', icon: Users },
+  { name: 'QR Scanner', path: '/qr-scanner', icon: QrCode },
   { name: 'Settings', path: '/settings', icon: Settings },
 ];
 

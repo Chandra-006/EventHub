@@ -14,7 +14,7 @@ export default function Dashboard() {
     const fetchEvents = async () => {
       try {
         const { data } = await api.get('/events');
-        setEvents(data.events);
+        setEvents(data.events || []);
       } catch (error) {
         console.error('Failed to fetch events:', error);
       } finally {
@@ -51,10 +51,12 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="flex min-h-screen bg-slate-100">
+    <div className="min-h-screen bg-slate-100">
       <Sidebar />
 
-      <main className="min-w-0 flex-1 p-8">
+      {/* Fixed sidebar space: 256px */}
+      <main className="ml-64 min-w-0 min-h-screen p-6 md:p-8">
+
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-3xl font-bold text-slate-900">
@@ -74,6 +76,7 @@ export default function Dashboard() {
           </button>
         </div>
 
+        {/* Dashboard Statistics */}
         <div className="grid gap-5 md:grid-cols-3">
           {stats.map((stat) => {
             const Icon = stat.icon;
@@ -84,7 +87,10 @@ export default function Dashboard() {
                 className="rounded-xl bg-white p-6 shadow-sm"
               >
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-slate-500">{stat.title}</p>
+                  <p className="text-sm text-slate-500">
+                    {stat.title}
+                  </p>
+
                   <div className={`rounded-lg p-3 ${stat.color}`}>
                     <Icon size={22} />
                   </div>
@@ -98,6 +104,7 @@ export default function Dashboard() {
           })}
         </div>
 
+        {/* Recent Events */}
         <div className="mt-8 rounded-xl bg-white p-6 shadow-sm">
           <div className="mb-6 flex items-center justify-between">
             <div>
@@ -111,7 +118,7 @@ export default function Dashboard() {
 
             <button
               onClick={() => navigate('/events')}
-              className="text-sm font-semibold text-indigo-600"
+              className="text-sm font-semibold text-indigo-600 hover:text-indigo-800"
             >
               View all
             </button>
@@ -123,10 +130,15 @@ export default function Dashboard() {
             </p>
           ) : events.length === 0 ? (
             <div className="py-12 text-center">
-              <CalendarDays className="mx-auto mb-3 text-slate-400" size={40} />
+              <CalendarDays
+                className="mx-auto mb-3 text-slate-400"
+                size={40}
+              />
+
               <p className="font-semibold text-slate-700">
                 No events created yet
               </p>
+
               <p className="mt-1 text-sm text-slate-500">
                 Create your first event to get started.
               </p>
@@ -142,6 +154,7 @@ export default function Dashboard() {
                     <h4 className="font-semibold text-slate-800">
                       {event.title}
                     </h4>
+
                     <p className="text-sm text-slate-500">
                       {new Date(event.eventDate).toLocaleDateString()} · {event.venue}
                     </p>
@@ -155,6 +168,7 @@ export default function Dashboard() {
             </div>
           )}
         </div>
+
       </main>
     </div>
   );
