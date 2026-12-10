@@ -5,6 +5,9 @@ import cors from 'cors';
 import helmet from 'helmet';
 
 import connectDB from './config/db.js';
+import organizationRoutes from './routes/organizationRoutes.js';
+import eventRoutes from './routes/eventRoutes.js';
+import participantRoutes from './routes/participantRoutes.js';
 
 // Load environment variables
 dotenv.config();
@@ -20,6 +23,9 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use('/api/organizations', organizationRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/participants', participantRoutes);
 
 // Basic route
 app.get('/', (req, res) => {

@@ -1,39 +1,77 @@
 
-import { useEffect, useState } from 'react';
-import axios from 'axios';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import Dashboard from './pages/Dashboard';
+import CreateEvent from './pages/CreateEvent';
+import Events from './pages/Events';
 
-function App() {
-  const [message, setMessage] = useState('Connecting...');
-  const [error, setError] = useState('');
+function ProtectedRoute({ children }) {
+  const { organization } = useAuth();
 
-  useEffect(() => {
-    const testConnection = async () => {
-      try {
-        const response = await axios.get('http://localhost:5000/');
+  return organization ? children : <Navigate to="/login" replace />;
+}
 
-        setMessage(response.data.message);
-      } catch (err) {
-        setError(err.message);
-      }
-    };
-
-    testConnection();
-  }, []);
+function DashboardPlaceholder() {
+  const { organization, logout } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold text-white mb-4">
-          EventHub
+    <div className="min-h-screen bg-slate-100 p-8">
+      <div className="mx-auto max-w-5xl rounded-2xl bg-white p-8 shadow">
+        <h1 className="text-3xl font-bold text-slate-900">
+          Welcome, {organization?.organizationName}!
         </h1>
-
-        {error ? (
-          <p className="text-red-400">{error}</p>
-        ) : (
-          <p className="text-green-400">{message}</p>
-        )}
+        <p className="mt-2 text-slate-500">
+          Your EventHub dashboard is ready.
+        </p>
+        <button
+          onClick={logout}
+          className="mt-6 rounded-lg bg-red-600 px-5 py-2 text-white"
+        >
+          Logout
+        </button>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+              path="/events/create"
+              element={
+                <ProtectedRoute>
+                  <CreateEvent />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+            path="/events"
+            element={
+              <ProtectedRoute>
+                <Events />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 
