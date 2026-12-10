@@ -9,6 +9,7 @@ const api = axios.create({
 
 // Automatically attach JWT token to protected requests
 api.interceptors.request.use((config) => {
+  // The token is added centrally so protected pages do not repeat auth-header logic.
   const token = localStorage.getItem('eventhub_token');
 
   if (token) {

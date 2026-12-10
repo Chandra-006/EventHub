@@ -29,7 +29,7 @@ const protect = async (req, res, next) => {
       });
     }
 
-    // Attach organization to request
+    // Controllers scope protected data to this verified identity, never a client-supplied org ID.
     req.organization = organization;
 
     next();

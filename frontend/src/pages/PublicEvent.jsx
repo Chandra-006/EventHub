@@ -60,6 +60,7 @@ export default function PublicEvent() {
   };
 
   const updateCheckboxResponse = (name, option, checked) => {
+    // Checkbox fields submit a list; other input types submit one scalar value.
     setResponses((previous) => {
       const current = Array.isArray(previous[name])
         ? previous[name]
@@ -100,7 +101,7 @@ export default function PublicEvent() {
 
       setRegistration(data.ticket);
 
-      // Refresh ticket availability
+      // A successful registration is final even if refreshing the remaining-seat display fails.
       try {
         const eventResponse = await api.get(
           `/participants/public/${slug}`

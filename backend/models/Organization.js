@@ -30,6 +30,7 @@ const organizationSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Password is required'],
       minlength: [8, 'Password must be at least 8 characters'],
+      // Exclude hashes from normal queries; authentication opts in explicitly.
       select: false,
     },
 
@@ -53,6 +54,7 @@ const organizationSchema = new mongoose.Schema(
 organizationSchema.pre('save', async function () {
   if (!this.isModified('password')) return;
 
+  // Hash only when a new password is set so profile edits preserve its hash.
   const salt = await bcrypt.genSalt(12);
   this.password = await bcrypt.hash(this.password, salt);
 });

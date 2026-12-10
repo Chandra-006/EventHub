@@ -34,6 +34,7 @@ export const createEvent = async (req, res) => {
       });
     }
 
+    // A timestamp suffix keeps otherwise-identical event names publicly addressable.
     const slug = `${title.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-')}-${Date.now()}`;
 
     const event = await Event.create({

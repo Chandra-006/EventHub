@@ -171,6 +171,7 @@ function Participants() {
       ...new Set(rows.flatMap((row) => Object.keys(row))),
     ];
 
+    // Quote every cell and escape embedded quotes so participant-entered values stay valid CSV.
     const escapeCSV = (value) => {
       const text = Array.isArray(value)
         ? value.join(', ')

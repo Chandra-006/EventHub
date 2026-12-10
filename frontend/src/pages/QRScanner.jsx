@@ -28,6 +28,7 @@ export default function QRScanner() {
 
     scanner.render(
       async (decodedText) => {
+        // Camera callbacks can fire repeatedly for the same frame while verification is pending.
         if (processingRef.current) return;
 
         processingRef.current = true;
@@ -58,6 +59,7 @@ export default function QRScanner() {
     );
 
     return () => {
+      // Release camera/scanner resources when leaving the page or restarting a scan.
       if (scannerRef.current) {
         scannerRef.current.clear().catch(() => {});
         scannerRef.current = null;

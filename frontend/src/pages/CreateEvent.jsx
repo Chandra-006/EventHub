@@ -146,6 +146,7 @@ export default function CreateEvent() {
   };
 
   const moveSection = (index, direction) => {
+    // The builder uses explicit up/down actions to keep the saved public order.
     const updated = [...sections];
     const target = index + direction;
 
@@ -305,6 +306,7 @@ export default function CreateEvent() {
     setLoading(true);
 
     try {
+      // Convert numeric inputs and trim empty section items before sending the event document.
       await api.post('/events', {
         ...form,
 

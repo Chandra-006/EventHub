@@ -131,6 +131,7 @@ export default function EditEvent() {
   const removeTicket = (index) => {
     const ticket = form.ticketCategories[index];
 
+    // Existing registrations point at this category, so keep it once it has been used.
     if (ticket.registeredCount > 0) {
       setError('A ticket category with registrations cannot be removed.');
       return;
@@ -349,6 +350,7 @@ export default function EditEvent() {
     setSaving(true);
 
     try {
+      // Preserve subdocument IDs so existing registrations remain linked to their event data.
       const payload = {
         ...form,
         ticketCategories: form.ticketCategories.map((ticket) => ({

@@ -5,6 +5,7 @@ import api from '../services/api';
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
+  // Restore the display identity from this browser; protected API calls still use the JWT.
   const [organization, setOrganization] = useState(() => {
     const saved = localStorage.getItem('eventhub_organization');
     return saved ? JSON.parse(saved) : null;

@@ -12,6 +12,7 @@ import Participants from './pages/Participants';
 import EditEvent from './pages/EditEvent';
 import Settings from './pages/Settings';
 import QRScanner from './pages/QRScanner';
+import Analytics from './pages/Analytics';
 
 function ProtectedRoute({ children }) {
   const { organization } = useAuth();
@@ -94,7 +95,14 @@ function App() {
               </ProtectedRoute>
             }
           />
-
+          <Route
+              path="/analytics"
+              element={
+                <ProtectedRoute>
+                  <Analytics />
+                </ProtectedRoute>
+              }
+            />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>

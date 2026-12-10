@@ -1,6 +1,7 @@
 
 import mongoose from 'mongoose';
 
+// Sections, field definitions, and ticket categories are event-owned data.
 const landingPageSectionSchema = new mongoose.Schema(
   {
     type: {

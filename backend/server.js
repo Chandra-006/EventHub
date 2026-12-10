@@ -38,6 +38,7 @@ app.get('/', (req, res) => {
 // Start server
 const startServer = async () => {
   try {
+    // Keep requests from arriving before the API can reach its database.
     await connectDB();
 
     const PORT = process.env.PORT || 5000;

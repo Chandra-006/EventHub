@@ -27,6 +27,7 @@ const validateRegistrationResponses = (fields, responses) => {
   const allowedNames = fields.map((field) => field.name);
   const submittedNames = Object.keys(responses);
 
+  // Reject fields not configured by the organizer rather than persisting arbitrary input.
   const unknownFields = submittedNames.filter(
     (name) => !allowedNames.includes(name)
   );
@@ -247,6 +248,8 @@ export const registerParticipant = async (req, res) => {
       });
     }
 
+    // Capacity is checked from the loaded event before the participant and count are saved.
+    // This is not an atomic reservation, so simultaneous requests can still race.
     const validation = validateRegistrationResponses(
       event.registrationFields || [],
       responses
