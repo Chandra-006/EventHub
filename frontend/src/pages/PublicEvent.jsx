@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import api from '../services/api';
 import QRCodeSVG from 'react-qr-code';
 import QRCode from 'qrcode';
@@ -402,6 +402,12 @@ export default function PublicEvent() {
         }}
       >
         <div className="mx-auto max-w-5xl">
+          <Link
+            to="/discover"
+            className="mb-6 inline-block rounded-lg bg-white/10 px-4 py-2 text-sm font-semibold text-white hover:bg-white/20"
+          >
+            Browse all events
+          </Link>
           <span className="rounded-full bg-white/10 px-4 py-2 text-sm">
             {event.category}
           </span>

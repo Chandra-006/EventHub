@@ -7,6 +7,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import CreateEvent from './pages/CreateEvent';
 import Events from './pages/Events';
+import DiscoverEvents from './pages/DiscoverEvents';
 import PublicEvent from './pages/PublicEvent';
 import Participants from './pages/Participants';
 import EditEvent from './pages/EditEvent';
@@ -29,7 +30,8 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
-          {/* Public event page */}
+          {/* Public event discovery and registration */}
+          <Route path="/discover" element={<DiscoverEvents />} />
           <Route path="/event/:slug" element={<PublicEvent />} />
 
           {/* Protected organization pages */}

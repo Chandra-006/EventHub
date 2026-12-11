@@ -151,6 +151,32 @@ const validateRegistrationResponses = (fields, responses) => {
   };
 };
 
+// Public list of published events across all organizations
+export const getPublicEvents = async (req, res) => {
+  try {
+    const events = await Event.find({ status: 'published' })
+      .select(
+        'title slug description category eventDate startTime endTime venue eventType bannerImage organizerName'
+      )
+      .populate('organization', 'organizationName')
+      .sort({ eventDate: 1 })
+      .lean();
+
+    return res.status(200).json({
+      success: true,
+      count: events.length,
+      events,
+    });
+  } catch (error) {
+    console.error('Get public events error:', error);
+
+    return res.status(500).json({
+      success: false,
+      message: 'Unable to fetch events.',
+    });
+  }
+};
+
 // Public event details
 export const getPublicEvent = async (req, res) => {
   try {

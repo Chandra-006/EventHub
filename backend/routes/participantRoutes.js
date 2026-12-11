@@ -2,6 +2,7 @@
 import express from 'express';
 
 import {
+  getPublicEvents,
   getPublicEvent,
   registerParticipant,
   getEventParticipants,
@@ -13,6 +14,7 @@ import protect from '../middleware/authMiddleware.js';
 const router = express.Router();
 
 // Public routes
+router.get('/public', getPublicEvents);
 router.get('/public/:slug', getPublicEvent);
 router.post('/public/:slug/register', registerParticipant);
 
